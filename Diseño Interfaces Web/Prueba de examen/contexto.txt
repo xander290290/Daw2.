@@ -1,0 +1,14 @@
+Este es un repositorio creado por el profesor
+las capetas que contiene tiene el temario que ha explicado a lo largo del curso
+los 3 temas van sobre el css que tiene cada tarea y se va a realizar un exmane en el que se probaran 
+los conocimientos dadosen sus clases, el profesor nos a dado una carpeta nueva en llamado repaso
+en el que aporta ayuda para repasar css que caera en el examen.
+El sprite y el efecto parallax no entra, y lo que entra seguro son las animaciones, responsive dentro de la maquetacion,
+combinadores, algo sobre enesimo hijo, ::before y ::after.
+Aparte de ello busca alguna cosa que pueda entrar en el examen.
+
+Lo que quiero que hagas es que a partir del contexto que te he dado, analices estos trabajos sin contar lo que entra en el examen,
+quiero que generes un readme en el que expliques los conceptos que caeran en el examen y los que puedan caer, expliques su
+funcionalidad y una sintaxis sencilla de como funciona, y finalmente crees una carpeta llamada prueba de examen, en el que aportes un proyecto en el que tenga que aportar
+los conociemientos de css que se piden de los temas y repaso. Quiero que en la carptea de prueba examen me des un pdf que basicamente sera una prueba de examen, que me des
+ejercicios para hacer como si fuera un examen, y a parte crees otro pdf con las soluciones a los ejercicios que crearas.

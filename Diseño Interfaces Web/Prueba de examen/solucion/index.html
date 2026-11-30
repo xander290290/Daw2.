@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festival Sonora 2026</title>
+    <!-- NO MODIFIQUES ESTE ARCHIVO. Todo el trabajo se hace en style.css -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <header class="cabecera">
+        <label for="tChkMenu" class="boton-menu">☰</label>
+        <h1 class="logo">Sonora 2026</h1>
+        <a class="btn-entradas" href="#entradas" data-quedan="12">Entradas</a>
+    </header>
+
+    <input type="checkbox" id="tChkMenu">
+    <nav class="menu">
+        <ul>
+            <li><a href="#cartel">Cartel</a></li>
+            <li><a href="#artistas">Artistas</a></li>
+            <li><a href="#escenarios">Escenarios</a></li>
+            <li><a href="#entradas">Entradas</a></li>
+        </ul>
+    </nav>
+
+    <main class="principal">
+
+        <!-- ===================== CARTEL (tabla) ===================== -->
+        <section class="seccion" id="cartel">
+            <h2>Cartel por días</h2>
+            <p>Tres artistas por día. La primera fila es el cabeza de cartel.</p>
+            <table class="cartel">
+                <thead>
+                    <tr><th>Día</th><th>Artista</th><th>Hora</th><th>Escenario</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Viernes</td><td>Los Planetas Fríos</td><td>23:30</td><td>Principal</td></tr>
+                    <tr><td>Viernes</td><td>Marea Baja</td><td>21:00</td><td>Norte</td></tr>
+                    <tr><td>Viernes</td><td>DJ Ozono</td><td>19:00</td><td>Carpa</td></tr>
+                    <tr><td>Sábado</td><td>Cristal Roto</td><td>23:00</td><td>Principal</td></tr>
+                    <tr><td>Sábado</td><td>La Huerta Eléctrica</td><td>20:30</td><td>Norte</td></tr>
+                    <tr><td>Sábado</td><td>Nube Nueve</td><td>18:30</td><td>Carpa</td></tr>
+                    <tr><td>Domingo</td><td>Sol de Medianoche</td><td>22:00</td><td>Principal</td></tr>
+                    <tr><td>Domingo</td><td>Los Tímidos</td><td>20:00</td><td>Norte</td></tr>
+                    <tr><td>Domingo</td><td>Fin de Fiesta</td><td>18:00</td><td>Carpa</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ===================== ARTISTAS (tarjetas) ===================== -->
+        <section class="seccion" id="artistas">
+            <h2>Artistas destacados</h2>
+            <p>Pasa el ratón por encima de cada tarjeta.</p>
+            <div class="lista-artistas">
+                <article class="artista" data-genero="Indie rock" data-hora="23:30">
+                    <h3>Los Planetas Fríos</h3>
+                    <p>Escenario Principal</p>
+                </article>
+                <article class="artista" data-genero="Pop" data-hora="23:00">
+                    <h3>Cristal Roto</h3>
+                    <p>Escenario Principal</p>
+                </article>
+                <article class="artista" data-genero="Electrónica" data-hora="19:00">
+                    <h3>DJ Ozono</h3>
+                    <p>Carpa</p>
+                </article>
+                <article class="artista" data-genero="Folk" data-hora="20:30">
+                    <h3>La Huerta Eléctrica</h3>
+                    <p>Escenario Norte</p>
+                </article>
+                <article class="artista" data-genero="Soul" data-hora="22:00">
+                    <h3>Sol de Medianoche</h3>
+                    <p>Escenario Principal</p>
+                </article>
+                <article class="artista" data-genero="Punk" data-hora="20:00">
+                    <h3>Los Tímidos</h3>
+                    <p>Escenario Norte</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===================== ESCENARIOS (pestañas) ===================== -->
+        <section class="seccion" id="escenarios">
+            <h2>Escenarios</h2>
+            <p>Pulsa en el nombre de un escenario para ver su información.</p>
+            <div class="pestanas">
+                <label for="tRadPrincipal">Principal</label>
+                <input type="radio" name="escenario" id="tRadPrincipal" checked>
+                <div class="contenido">
+                    <p>Aforo para 20.000 personas frente al lago.</p>
+                    <blockquote><p>"El mejor sonido del festival" — Revista Ruido</p></blockquote>
+                    <p>Acceso por la puerta A.</p>
+                </div>
+
+                <label for="tRadNorte">Norte</label>
+                <input type="radio" name="escenario" id="tRadNorte">
+                <div class="contenido">
+                    <p>Escenario al aire libre rodeado de pinos.</p>
+                    <blockquote><p>"Perfecto para ver atardeceres" — Blog Festivalero</p></blockquote>
+                    <p>Acceso por la puerta B.</p>
+                </div>
+
+                <label for="tRadCarpa">Carpa</label>
+                <input type="radio" name="escenario" id="tRadCarpa">
+                <div class="contenido">
+                    <p>Carpa cubierta dedicada a la música electrónica.</p>
+                    <blockquote><p>"Aquí no se duerme" — Público</p></blockquote>
+                    <p>Acceso por la puerta C.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== AVISOS (animaciones) ===================== -->
+        <section class="seccion avisos" id="entradas">
+            <h2>Entradas</h2>
+            <p>Comprobando disponibilidad...</p>
+            <div class="cargando"></div>
+            <input type="checkbox" id="tChkPausa">
+            <label for="tChkPausa" class="boton-pausa">Pausar aviso</label>
+            <div class="banner">
+                <p class="banner-texto">¡Últimas entradas disponibles! ¡No te quedes fuera!</p>
+            </div>
+        </section>
+
+    </main>
+
+    <aside class="patrocinadores">
+        <h2>Patrocinadores</h2>
+        <ul>
+            <li>Refrescos Burbuja</li>
+            <li>Radio Onda Sur</li>
+            <li>Ayuntamiento de Villasonora</li>
+        </ul>
+    </aside>
+
+    <footer class="pie">
+        <a href="https://sonora.example.com" target="_blank">Web oficial</a>
+        <a href="http://antigua.example.com">Web antigua</a>
+        <a href="./documentos/normas.pdf">Normas del recinto</a>
+        <a href="./documentos/plano.pdf">Plano del recinto</a>
+        <a href="#cartel">Volver arriba</a>
+    </footer>
+
+</body>
+</html>

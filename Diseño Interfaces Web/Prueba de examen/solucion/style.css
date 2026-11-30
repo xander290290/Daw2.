@@ -1,0 +1,527 @@
+/* =====================================================================
+   SOLUCIÓN · Prueba de examen · Festival Sonora 2026
+   ===================================================================== */
+
+
+/* ---------- EJERCICIO 1 · Base, reset y variables (0,5 p) ---------- */
+:root {
+    --color-oscuro: #1e1b4b;
+    --color-medio: #4338ca;
+    --color-claro: #e0e7ff;
+    --color-acento: #f97316;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ---------- EJERCICIO 2 · Maquetación responsive (2 p) ---------- */
+
+/* 2.a MÓVIL (mobile first: estos estilos son los de por defecto) */
+body {
+    min-height: 100dvh;
+    background-color: var(--color-claro);
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecera {
+    background-color: var(--color-oscuro);
+    color: white;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo {
+    flex: 1 1 0;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.boton-menu {
+    font-size: 1.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Menú desplegable con checkbox oculto + combinador de hermano adyacente */
+#tChkMenu {
+    display: none;
+}
+
+.menu {
+    display: none;
+    background-color: var(--color-medio);
+}
+
+#tChkMenu:checked + .menu {
+    display: block;
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+}
+
+.principal {
+    flex: 1 1 0;
+    min-width: 0; /* evita que el contenido ancho desborde la página */
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+/* En móvil la sección de avisos aparece la primera */
+.avisos {
+    order: -1;
+}
+
+.lista-artistas {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-top: 1rem;
+}
+
+.patrocinadores {
+    display: none;
+    background-color: white;
+    padding: 1rem;
+}
+
+.pie {
+    background-color: var(--color-oscuro);
+    color: white;
+    padding: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.pie a {
+    color: inherit;
+}
+
+/* 2.b TABLETA */
+@media screen and (width >= 768px) {
+    body {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        grid-template-rows: auto 1fr auto;
+    }
+
+    .cabecera, .pie {
+        grid-column: span 2;
+    }
+
+    .boton-menu {
+        display: none;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .lista-artistas {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 2.c MONITOR */
+@media screen and (width >= 1280px) {
+    body {
+        grid-template-areas:
+            "cabecera  cabecera   cabecera"
+            "menu      principal  patrocinadores"
+            "pie       pie        pie"
+        ;
+        grid-template-columns: 200px 1fr 250px;
+    }
+
+    .cabecera       { grid-area: cabecera; }
+    .menu           { grid-area: menu; }
+    .principal      { grid-area: principal; }
+    .patrocinadores { grid-area: patrocinadores; display: block; }
+    .pie            { grid-area: pie; }
+
+    .lista-artistas {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* ---------- EJERCICIO 3 · Pseudoclases estructurales (1 p) ---------- */
+.cartel {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cartel th,
+.cartel td {
+    border: solid 1px var(--color-medio);
+    padding: 0.4rem;
+}
+
+.cartel thead {
+    background-color: var(--color-oscuro);
+    color: white;
+}
+
+/* a) Filas pares del cuerpo con fondo blanco */
+.cartel tbody tr:nth-child(2n) {
+    background-color: white;
+}
+
+/* b) Cada 3 filas (3, 6, 9) termina un día: borde inferior grueso */
+.cartel tbody tr:nth-child(3n) {
+    border-bottom: solid 4px var(--color-oscuro);
+}
+
+/* c) Primera fila del cuerpo: cabeza de cartel */
+.cartel tbody tr:first-child {
+    font-weight: bold;
+    color: var(--color-acento);
+}
+
+/* d) Tercera columna (Hora) */
+.cartel td:nth-child(3) {
+    text-align: center;
+    font-family: monospace;
+}
+
+/* e) Celdas de la última fila en cursiva */
+.cartel tbody tr:last-child td {
+    font-style: italic;
+}
+
+/* f) Hover: misma especificidad que a) y c), por eso va DESPUÉS */
+.cartel tbody tr:hover {
+    background-color: var(--color-medio);
+    color: white;
+}
+
+/* g) En móvil (menos de 768px) se oculta la 4ª columna (Escenario) */
+@media screen and (width < 768px) {
+    .cartel th:nth-child(4),
+    .cartel td:nth-child(4) {
+        display: none;
+    }
+}
+
+
+/* ---------- EJERCICIO 4 · Combinadores y atributos (1,5 p) ---------- */
+
+/* a) Pestañas: flex + order para que los label queden en una fila */
+.pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.pestanas input[type=radio] {
+    display: none;
+}
+
+.pestanas label {
+    padding: 0.5rem 1rem;
+    border: solid 2px var(--color-medio);
+    border-bottom: none;
+    border-radius: 0.5rem 0.5rem 0 0;
+    cursor: pointer;
+    user-select: none;
+}
+
+.contenido {
+    display: none;
+    order: 1;
+    flex-basis: 100%;
+    background-color: white;
+    border: solid 2px var(--color-medio);
+    padding: 1rem;
+}
+
+/* b) Mostrar el .contenido que es hermano adyacente del radio marcado */
+.pestanas input[type=radio]:checked + .contenido {
+    display: block;
+}
+
+/* c) Resaltar el label cuyo hermano adyacente es el radio marcado */
+.pestanas label:has(+ input[type=radio]:checked) {
+    background-color: var(--color-acento);
+    color: white;
+}
+
+/* d) Solo los p hijos DIRECTOS de .contenido (no los del blockquote) */
+.contenido > p {
+    font-style: italic;
+}
+
+.contenido blockquote {
+    margin: 0.5rem 0;
+    padding-left: 1rem;
+    border-left: solid 4px var(--color-acento);
+}
+
+/* e) El párrafo justo después de cada h2 */
+h2 + p {
+    color: #555;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+/* f) Selectores de atributo en los enlaces del pie */
+.pie a[href^="https"] {
+    color: lightgreen;
+}
+
+.pie a[href^="http:"] {
+    color: salmon;
+    text-decoration: line-through;
+}
+
+.pie a[href$=".pdf"]::after {
+    content: " (PDF)";
+}
+
+.pie a[target="_blank"] {
+    font-weight: bold;
+}
+
+
+/* ---------- EJERCICIO 5 · ::before y ::after (1,5 p) ---------- */
+
+/* a) y b) Tarjetas de artista */
+.artista {
+    position: relative;
+    background-color: white;
+    border-radius: 1rem;
+    padding: 1.5rem 1rem 2rem;
+    text-align: center;
+    box-shadow: 5px 5px 15px grey;
+}
+
+.artista::before {
+    content: attr(data-genero);
+    position: absolute;
+    top: -0.8em;
+    left: 50%;
+    translate: -50%;
+    width: max-content;
+    padding: 0.2em 1em;
+    border-radius: 1em;
+    background-color: var(--color-acento);
+    color: white;
+    font-size: 0.8rem;
+}
+
+.artista::after {
+    content: "🕒 " attr(data-hora);
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.5rem;
+    font-size: 0.75rem;
+}
+
+/* c) Contador de entradas que quedan */
+.btn-entradas {
+    position: relative;
+    background-color: var(--color-acento);
+    color: white;
+    text-decoration: none;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+}
+
+.btn-entradas::after {
+    content: attr(data-quedan);
+    position: absolute;
+    top: -0.6rem;
+    right: -0.6rem;
+    min-width: 1.4rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: red;
+    color: white;
+    font-size: 0.7rem;
+    display: grid;
+    place-content: center;
+}
+
+/* d) Decoración de los títulos de sección */
+.seccion > h2::before {
+    content: "♪ ";
+    color: var(--color-acento);
+}
+
+.seccion > h2::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 4px;
+    margin-top: 0.25rem;
+    background-color: var(--color-acento);
+}
+
+
+/* ---------- EJERCICIO 6 · Animaciones y transiciones (1,5 p) ---------- */
+
+/* a) Spinner doble */
+.cargando {
+    position: relative;
+    width: 80px;
+    aspect-ratio: 1;
+    margin: 1rem auto;
+    border-radius: 50%;
+    border: solid 8px transparent;
+    border-top-color: var(--color-acento);
+    animation: girar 1s linear infinite;
+}
+
+.cargando::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: inherit;
+    border: solid 8px transparent;
+    border-top-color: var(--color-medio);
+    animation: inherit;
+    animation-direction: reverse;
+    animation-duration: 0.5s;
+}
+
+@keyframes girar {
+    from {
+        rotate: 0turn;
+    }
+    to {
+        rotate: 1turn;
+    }
+}
+
+/* b) Banner con dos animaciones a la vez */
+.banner {
+    overflow: hidden;
+    background-color: var(--color-oscuro);
+    color: white;
+    padding: 0.5rem 0;
+    border-radius: 0.5rem;
+}
+
+.banner-texto {
+    position: relative;
+    width: max-content;
+    font-weight: bold;
+    animation-name: desplazar, latido;
+    animation-duration: 8s, 1s;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: normal, alternate;
+}
+
+@keyframes desplazar {
+    from {
+        left: 100%;
+        translate: 0;
+    }
+    to {
+        left: 0;
+        translate: -100%;
+    }
+}
+
+@keyframes latido {
+    from {
+        scale: 1;
+    }
+    to {
+        scale: 1.1;
+    }
+}
+
+/* c) Pausar con checkbox */
+#tChkPausa {
+    display: none;
+}
+
+.boton-pausa {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border: solid 2px var(--color-medio);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* El banner va DESPUÉS del checkbox: sirve el combinador ~ */
+#tChkPausa:checked ~ .banner .banner-texto {
+    animation-play-state: paused;
+}
+
+/* El spinner va ANTES del checkbox: ~ no mira hacia atrás, hace falta :has */
+.avisos:has(#tChkPausa:checked) .cargando {
+    animation-play-state: paused;
+}
+
+/* d) Transición al pasar el ratón por las tarjetas */
+.artista {
+    transition: scale 0.3s ease, box-shadow 0.3s ease;
+}
+
+.artista:hover {
+    scale: 1.05;
+    box-shadow: 10px 10px 25px grey;
+}
+
+/* e) Entrada del logo (una sola vez, con retardo) */
+.logo {
+    animation: aparecer 1s ease-out 0.5s 1 normal both;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        translate: 0 -30px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+/* ---------- EJERCICIO EXTRA · Impresión (+0,5 p) ---------- */
+@media print {
+    .menu, .boton-menu, .avisos, .patrocinadores, #tChkMenu {
+        display: none;
+    }
+
+    body {
+        display: block;
+        background-color: white;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    /* [href] sube la especificidad para ganar a a[href$=".pdf"]::after */
+    .pie a[href]::after {
+        content: " (" attr(href) ")";
+    }
+}

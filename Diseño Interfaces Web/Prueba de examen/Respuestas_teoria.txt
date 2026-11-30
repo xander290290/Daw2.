@@ -1,0 +1,27 @@
+A1:
+div p --> p descendientes de div,
+div > p --> p descendientes directos de div,
+h2 + p --> p hermanos de h2 **p justo despues de h2 siendo hermanos**,
+h2 ~ p --> todos los p al mismo nivel de h2 siendo hermanos
+
+A2:
+tr:nth-child(3n+1) --> Empezando desde el tr 1, saltando 3. Ej: 1,4,7,10
+tr:nth-child(odd) --> **Número impares (even) significa pares**
+
+A3:
+li:nth-child(-n+3) --> **Solo los 3 primeros**
+li:nth-last-child --> El segundo elemento empezando desde el último
+
+A4:
+p:nth-child(2) --> El parrafo A
+p:nth-of-type(2) --> El parrafo B
+La diferencia esta en que el primero cuenta la posición del p respecto al padre,
+y el segundo cuenta la posición respecto a los elementos a su mismo nivel del mismo tipo.
+
+A5:
+La propiedad insprencindible para un ::before o ::after, es la propiedad content.
+**El patron de padre relative e hijo absolute es porque los pseudoelementos son normalmente inline,
+para darle propiedades de altura o anchura de necesita este patron**.
+Attr(data-x) se usa para obtener el valor de un atributo.
+
+A6:
