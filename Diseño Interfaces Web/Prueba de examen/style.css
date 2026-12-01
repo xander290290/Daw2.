@@ -6,24 +6,408 @@
 
 
 /* ---------- EJERCICIO 1 · Base, reset y variables (0,5 p) ---------- */
+:root {
+   font-family: Arial, Helvetica, sans-serif;
+   font-size: 18px;
+   --color-oscuro: #1e1b4b;
+   --color-medio: #4338ca;
+   --color-claro: #e0e7ff;
+   --color-acento: #f97316;
+}
 
+*, *::after, *::before {
+   padding: 0;
+   margin: 0;
+   box-sizing: border-box;
+}
 
 /* ---------- EJERCICIO 2 · Maquetación responsive (2 p) ---------- */
 /* 2.a Móvil (por defecto) */
 
+body {
+   min-height: 100dvh;
+   background-color: var(--color-claro);
+   display: flex;
+   flex-direction: column;
+}
+
+.cabecera {
+   background-color: var(--color-oscuro);
+   color: white;
+   display: flex;
+   flex-direction: row;
+   align-items: center;
+   padding: 0.8rem;
+}
+
+.logo{
+   flex: 1 1 0;
+   text-align: center;
+}
+
+#tChkMenu {
+   display: none;
+}
+
+.menu {
+   display: none;
+}
+
+#tChkMenu:checked + .menu {
+   display: block;
+   ul {
+      display: flex;
+      flex-direction: column;
+   }
+   a {
+      color: white;
+      text-decoration: none;
+   }
+}
+
+.principal {
+   display: flex;
+   flex-direction: column;
+   flex: 1 1 0;
+   gap: 1rem;
+   min-width: 0; /*No desbordar la tabla*/
+}
+
+.avisos {
+   order: -1;
+}
+
+.lista-artistas {
+   display: flex;
+   flex-direction: column;
+   gap: 1.5rem;
+}
+
+aside.patrocinadores {
+   display:none;
+}
+
 /* 2.b Tableta: @media screen and (width >= 768px) */
+
+@media screen and (width >= 768px) {
+   body {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      grid-template-rows: auto 1fr auto;
+   }
+   .cabecera, .pie{
+      grid-column: span 2;
+   }
+   .menu {
+      display: block;
+   }
+   .lista-artistas {
+      display: grid;
+      grid-template-columns: auto auto;
+   }
+}
 
 /* 2.c Monitor: @media screen and (width >= 1280px) */
 
+@media screen and (width >= 1280px) {
+   body {
+      display: grid;
+      grid-template-columns: 200px 1fr 250px;
+      grid-template-areas: 
+      "cabecera cabecera cabecera"
+      "menu principal patrocinadores"
+      "pie pie pie";
+   }
+   aside.patrocinadores {
+      display: block;
+      grid-area: patrocinadores;
+   }
+   .menu {
+      grid-area: menu;
+   }
+   .pie {
+      grid-area: pie;
+   }
+   .cabecera {
+      grid-area: cabecera;
+   }
+   .principal {
+      grid-area: principal;
+   }
+   .lista-artistas {
+      grid-template-columns: auto auto auto;
+   }
+}
 
 /* ---------- EJERCICIO 3 · Pseudoclases estructurales (1 p) ---------- */
+.cartel {
+   width: 100%;
+   border-collapse: collapse;
+   th, td {
+     border: solid 2px var(--color-medio);
+   }
+   td {
+      padding: 0.5rem;
+   }
+   th {
+      background-color: var(--color-oscuro);
+      color: white;
+   }
+}
 
+.cartel tbody tr:nth-child(even) {
+   background-color: white;
+}
+
+.cartel tbody tr:nth-child(3n) {
+   border-bottom:solid 4px var(--color-oscuro);
+}
+
+.cartel tbody tr:nth-child(1) {
+   font-weight: bold;
+   color: var(--color-acento);
+}
+
+.cartel tbody td:nth-child(3) {
+   text-align: center;
+   font-family: monospace;
+}
+
+.cartel tbody tr:nth-last-child(1) {
+   font-style: italic;
+}
+
+.cartel tbody tr:hover {
+   background-color: var(--color-medio);
+   color: white;
+}
+
+@media screen and (width <= 768px) {
+   .cartel td:nth-child(4), th:nth-child(4) {
+      display: none;
+   }
+}
 
 /* ---------- EJERCICIO 4 · Combinadores y atributos (1,5 p) ---------- */
 
+.pestanas input[type=radio]{
+   display: none;
+}
 
+.pestanas {
+   display: flex;
+   flex-wrap: wrap;
+}
+
+.pestanas label {
+   border: solid 2px var(--color-medio);
+   border-bottom: none;
+   border-top-left-radius: 10px;
+   border-top-right-radius: 10px;
+   cursor: pointer;
+   padding: 10px;
+}
+
+.pestanas .contenido {
+   display: none;
+   flex-basis: 100%;
+   order: 1;
+}
+
+input[type=radio]:checked + .contenido {
+   display: block;
+}
+
+.pestanas label:has(+input[type=radio]:checked) {
+   background-color: var(--color-acento);
+   color: white;
+}
+
+.contenido>p{
+   font-style: italic;
+}
+
+.contenido blockquote {
+    margin: 0.5rem 0;
+    padding-left: 1rem;
+    border-left: solid 4px var(--color-acento);
+}
+
+h2 + p {
+   color: #555;
+   font-size: 0.9rem;
+}
+
+.pie a[href^="https"] {
+   color: green;
+}
+
+.pie a[href^="http:"] {
+   color: red;
+   text-decoration: line-through;
+}
+
+.pie a[href$=".pdf"]::after {
+   content: " (PDF)";
+}
+
+.pie a[target="_blank"] {
+   font-weight: bold;
+}
 /* ---------- EJERCICIO 5 · ::before y ::after (1,5 p) ---------- */
+.artista {
+   margin-top: 0.8rem;
+   background-color: white;
+   border-radius: 10px;
+   padding: 1rem;
+   box-shadow: 5px 5px 15px #555;
+   text-align: center;
+   position: relative;
+}
 
+.artista::before {
+      content: attr(data-genero);
+      position: absolute;
+      top: -0.8rem;
+      left: 50%;
+      translate: -50%;
+      background-color: #f97316;
+      border-radius: 5px;
+      padding: 0.3rem;
+}
+
+.artista::after {
+   content:"🕒 " attr(data-hora);
+   position: absolute;
+   right: 1rem;
+   bottom: 0.2rem;
+   font-size: small;
+}
+
+.btn-entradas {
+   position: relative;
+   background-color: #f97316;
+   color: white;
+   text-decoration: none;
+   padding: 0.5rem;
+   border-radius: 310px;
+
+   &::after {
+      content: attr(data-quedan);
+      background-color: red;
+      position: absolute;
+      border-radius: 50%;
+      padding: 0.2rem;
+      right: 0rem;
+      top: -0.4rem;
+      font-size: small;
+      min-width: 1.4rem;
+   }
+}
+
+.seccion>h2::before {
+   content: "♪";
+   color: var(--color-acento);
+   margin-right: 0.5rem;
+}
+
+.seccion>h2::after {
+   content: "";
+   display: block;
+   height: 4px;
+   width: 3rem;
+   background-color: #f97316;
+}
 
 /* ---------- EJERCICIO 6 · Animaciones y transiciones (1,5 p) ---------- */
 
+.cargando {
+   position: relative;
+   height: 80px;
+   aspect-ratio: 1;
+   margin: 1rem auto;
+   border-radius: 50%;
+   border: solid 4px transparent;
+   border-top-color: var(--color-acento);
+   animation: girar 1s linear infinite;
+   &::before{
+      content: "";
+      inset: 6px;
+      position: absolute;
+      border: solid 4px transparent;
+      border-radius: 50%;
+      border-top-color: var(--color-medio);
+      animation: inherit;
+      animation-direction: reverse;
+      animation-duration: 0.5s;
+   }
+}
+
+@keyframes girar {
+   from{
+      rotate: 0turn;
+   }
+   to{
+      rotate: 1turn;
+   }
+}
+
+.banner {
+   overflow: hidden;
+   background-color: var(--color-oscuro);
+   height: 2rem;
+   border-radius: 10px;
+   display: flex;
+   align-items: center;
+}
+
+.banner .banner-texto {
+   position: relative;
+   color: white;
+   animation-name: desplazar, palpitar;
+   animation-duration: 5s, 1s;
+   animation-timing-function: linear, ease-in-out;
+   animation-iteration-count: infinite;
+   animation-direction: normal, alternate;
+   width: max-content;
+}
+
+@keyframes desplazar{
+   from{
+      left: 100%;
+   }
+   to {
+      left:0;
+      translate: -100%;
+   }
+}
+
+@keyframes palpitar {
+   from{
+      scale: 1;
+   }
+   to{
+      scale: 1.1;
+   }
+}
+
+#tChkPausa {
+   display: none;
+}
+
+#tChkPausa:checked ~ .banner .banner-texto{
+   animation-play-state: paused;
+}
+
+.avisos:has(#tChkPausa:checked) .cargando {
+   animation-play-state: paused;
+}
+
+.artista {
+    transition: scale 0.3s ease, box-shadow 0.3s ease;
+}
+
+.artista:hover {
+    scale: 1.05;
+    box-shadow: 10px 10px 25px grey;
+}
