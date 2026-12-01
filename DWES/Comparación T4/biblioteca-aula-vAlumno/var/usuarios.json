@@ -1,0 +1,9 @@
+[
+    {
+        "id": 1,
+        "nombre": "xander",
+        "email": "email@gmail.com",
+        "passwordHash": "$2y$12$2dgOpss15o7ThEfuCoanRuuuQ.iANJlz9jbpoyZvP3lXI7mjG8kYC",
+        "rol": "ROLE_USER"
+    }
+]

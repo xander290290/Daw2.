@@ -1,0 +1,8 @@
+Las carpetas dentro de esta carpeta son el mismo proyecto en diferentes versiones.
+biblioteca-aula es el proyecto base aportado por el profesor,
+y las dos siguientes son la version alumno, que es el proyecto creado por el alumno siguiendo los pasos del profesor en los que cada codigo añadido tiene su respectivo comentario
+sobre lo que hace ese cbloque de codigo, esta información tambien esta escrita en el readme por los pasos a seguir.
+El proyecto del profesor se actualiza continuamente asi que quiero que sigas los siguientes pasos para tener un estudio del proyecto actualizado.
+
+Primero quiero que añadas el codigo modificado del profesor que no tiene el alumno añadiendole un comentario encima del codigo que explique que hace y porque,
+después quiero que añadas las nuevas funcionalidades al readme, cos sus respectivos pasos a seguir recorrido, etc.
