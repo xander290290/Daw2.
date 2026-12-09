@@ -1,0 +1,7 @@
+npm install tailwindcss @tailwindcss/cli -- Instalar tailwindcss y @tailwindcss/cli
+
+npm install -- Después de instalar los dos anteriores se puede borrar node_modules e instalarlo con este comando
+
+@import "tailwindcss" -- se agrega el import a src/input.css
+
+npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch -- Proceso de compilación para traducir Tailwind CLI
