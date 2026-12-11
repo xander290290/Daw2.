@@ -1,0 +1,26 @@
+--2026-12-11--
+Se instala angular. Angular es un framework basado en typeScript para crear aplicaciones dinámicas
+y rápidas mediante componentes reutilizables.
+
+ng new `Nombre proyecto` --> Crea un nuevo proyecto de página.
+ng serve --> Dentro del proyecto lanza la web en local.
+
+Los archivos en app es donde vamos a trabajar, el html exterior conecta con la app y el css se
+usa para configuraciones globales.
+Dentro de la app, añadimos codigo en html y css.
+
+Para añadir variables configuramos la clase de app.ts añadiendo propiedades. De dos formas:
+nombre: string = 'Alexander' // nombre = 'Alexander'.
+La interpolación se usa con {{variable}}.
+
+#Se crea un nuevo proyecto para tipos de binding
+
+ng create component interpolationBinding --> Crear un componente con el que llamaremos a su html.
+
+En el componente se cambia el selector de la etiqueta, que es la que se usara para llamar al componente.
+Se añade una propiedad a la clase del componente.
+En la app.ts se añade el nombre de la clase exportada por el componente.
+
+
+
+

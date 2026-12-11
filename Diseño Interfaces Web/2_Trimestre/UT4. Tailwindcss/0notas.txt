@@ -1,3 +1,4 @@
+--2026-12-09--
 npm install tailwindcss @tailwindcss/cli -- Instalar tailwindcss y @tailwindcss/cli
 
 npm install -- Después de instalar los dos anteriores se puede borrar node_modules e instalarlo con este comando
