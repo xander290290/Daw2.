@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ligas - Jugadores</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./jugadores.js"></script>
+</head>
+<body>
+    <header>
+        <span class="logo">⚽ Ligas</span>
+        <span id="tSpnUser"></span>
+        <button id="tButLogout" class="secundario">Cerrar sesión</button>
+    </header>
+
+    <main>
+        <h2 id="tH2Equipo">Plantilla de XXXX</h2>
+
+        <div class="filtros">
+            <label for="tSelPosicion">Posición:</label>
+            <select id="tSelPosicion">
+                <option value="">Todas</option>
+                <option value="Portero">Portero</option>
+                <option value="Defensa">Defensa</option>
+                <option value="Centrocampista">Centrocampista</option>
+                <option value="Delantero">Delantero</option>
+            </select>
+            <span>Jugadores mostrados: <strong id="tSpnTotal">0</strong></span>
+        </div>
+
+        <table id="tTabJugadores">
+            <thead>
+                <tr>
+                    <th>Dorsal</th>
+                    <th>Nombre</th>
+                    <th>Posición</th>
+                    <th>Edad</th>
+                    <th>Favorito</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <div class="acciones">
+            <button id="tButVolver" class="secundario">Volver a equipos</button>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ligas - Iniciar sesión</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./login.js"></script>
+</head>
+<body class="login">
+
+    <form id="tFrmLogin">
+        <h1>⚽ Acceso a Ligas</h1>
+
+        <label for="tTxtUsername">Usuario:</label>
+        <input type="text" id="tTxtUsername" required>
+
+        <label for="tPwdPassword">Contraseña:</label>
+        <input type="password" id="tPwdPassword" required>
+
+        <button type="submit">Entrar</button>
+
+        <div id="tDivError" class="error"></div>
+    </form>
+
+</body>
+</html>

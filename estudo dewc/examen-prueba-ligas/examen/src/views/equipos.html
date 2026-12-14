@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ligas - Equipos</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./equipos.js"></script>
+</head>
+<body>
+    <header>
+        <span class="logo">⚽ Ligas</span>
+        <span id="tSpnUser"></span>
+        <button id="tButLogout" class="secundario">Cerrar sesión</button>
+    </header>
+
+    <main>
+        <h2 id="tH2Liga">Equipos de la liga XXXX</h2>
+
+        <div class="panel">
+            <select id="tSelEquipos"></select>
+
+            <div id="tDivResumen" class="resumen">Seleccione un equipo para ver su resumen.</div>
+        </div>
+
+        <div class="acciones">
+            <button id="tButVolver" class="secundario">Volver a ligas</button>
+            <button id="tButJugadores" disabled>Ver jugadores</button>
+        </div>
+    </main>
+</body>
+</html>

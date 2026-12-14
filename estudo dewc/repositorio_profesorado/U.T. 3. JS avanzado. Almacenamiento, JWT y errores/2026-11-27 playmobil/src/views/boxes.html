@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="module" src="./boxes.js"></script>
+
+    <style>
+        section {
+            display: flex;
+            gap: 25px;
+        }
+
+        article {
+            border: solid;
+
+            img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>Tienda Playmobil</div>
+    </header>
+    
+    <main>
+        <header id="tHeaSerie">Serie XXXX</header>
+
+        <section id="tSctBoxes"></section>
+
+        <div style="border: solid; min-height: 100px;">
+            <div id="tDivDescription"></div>
+            <button id="tButGotoFigures">Elija una caja</button>
+        </div>
+    </main>
+</body>
+</html>

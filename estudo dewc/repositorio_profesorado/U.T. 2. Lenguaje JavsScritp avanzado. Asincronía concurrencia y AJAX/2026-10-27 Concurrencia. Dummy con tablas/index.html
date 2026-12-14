@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        :root {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 20px;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100dvh;
+        }
+
+        table, tr, th, td {
+            border: solid;
+            border-collapse: collapse;
+        }
+
+        img {
+            height: 50px;
+        }
+    </style>
+    <script type="module" src="./code/index.js"></script>
+</head>
+<body>
+    <header>Ultramarinos Arcas</header>
+
+    <main>
+        <table id="tTabCategories">
+            <thead>
+                <tr>
+                    <th>Categoría</th>
+                    <th>Foto</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <br>
+        <br>
+        <table id="tTabProducts">
+            <thead>
+                <tr>
+                    <th>Productos</th>
+                    <th>Precio</th>
+                    <th>Foto</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </main>
+</body>
+</html>

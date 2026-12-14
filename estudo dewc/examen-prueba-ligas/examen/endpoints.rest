@@ -1,0 +1,43 @@
+### Login (usuario válido: ana.torres / 1234)
+POST http://localhost:7091/api/login_user
+content-type: application/json
+
+{ "username": "xander", "password": "1234" }
+
+# Respuesta: { "ok": true, "accessToken": "eyJ..." }
+# Opcional: añade "expiresInMins": 1 al body para probar la caducidad del token.
+
+#-----------------------------------
+# Sustituye TOKEN por el accessToken recibido en el login
+
+### Lista de ligas
+GET http://localhost:7092/api/ligas
+Authorization: Bearer TOKEN
+
+# { "ok": true, "ligas": [ { "code": "NORTE", "name": "Liga del Norte" }, ... ] }
+
+### Detalle de una liga
+GET http://localhost:7092/api/liga/NORTE
+Authorization: Bearer TOKEN
+
+# { "ok": true, "liga": { "code", "name", "region", "founded", "numTeams", "description" } }
+
+### Códigos de los equipos de una liga (url + código de la liga)
+GET http://localhost:7092/api/liga/NORTE/equipos
+Authorization: Bearer TOKEN
+
+# { "ok": true, "equipos": [ "N01", "N02", "N03", "N04" ] }   <-- ¡solo códigos!
+
+### Detalle de un equipo
+GET http://localhost:7092/api/equipo/N01
+Authorization: Bearer TOKEN
+
+# { "ok": true, "equipo": { "code", "liga", "name", "city", "stadium", "founded", "coach", "description" } }
+
+### Jugadores de un equipo
+GET http://localhost:7092/api/equipo/N01/jugadores
+Authorization: Bearer TOKEN
+
+# { "ok": true, "jugadores": [ { "id": "N01-1", "dorsal": 1, "name": "...", "position": "Portero", "age": 25 }, ... ] }
+
+# Errores: { "ok": false, "message": "..." } con estado 401 (sin token / token no válido / caducado) o 404.
