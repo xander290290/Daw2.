@@ -6,3 +6,15 @@ npm install -- Después de instalar los dos anteriores se puede borrar node_modu
 @import "tailwindcss" -- se agrega el import a src/input.css
 
 npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch -- Proceso de compilación para traducir Tailwind CLI
+
+--2026-12-14--
+
+Un CDN (Content Delivery Network) es una red de servidores repartidos por distintos sitios
+para que la web sea más rapida a quien la visita.
+
+Se usa un enlace en script del documento para usar CDN, que nos da las clases desde la web.
+
+Las medias query en tailwind se usan con -- md:block -- por ejemplo, indicando el tamaño y la 
+propiedad
+
+Usar selectores personalizados

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de CDN en css</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="h-dvh flex flex-col 
+            md:grid grid-rows-[auto_auto_1fr_auto] grid-cols-[auto_1fr]
+            lg: grid grid-rows-[auto_1fr_auto_auto] grid-cols-[auto_auto_1fr]">
+    <head>
+        <h1 class="bg-black text-white
+                lg:row-start-1 col-start-2 col-span-2">Prueba usando CDN de tailwindcss</h1>
+
+        <nav class="hidden
+                    md:block
+                    lg:col-start-2 row-start-2">
+            <ul class="flex bg-blue-800 
+                        md:gap-5 p-2
+                        lg: flex-col">
+                <li class="bg-yellow-200 text-center basis-0 grow">Lorem.</li>
+                <li class="bg-yellow-200 text-center basis-0 grow">Nulla.</li>
+                <li class="bg-yellow-200 text-center basis-0 grow">Animasdasfasfaasfasfasfasfasfasfi.</li>
+                <li class="bg-yellow-200 text-center basis-0 grow">Consequuntur?</li>
+                <li class="bg-yellow-200 text-center basis-0 grow">Tenetur!</li>
+            </ul>
+        </nav>
+    </head>
+    <main class="grow flex flex-col 
+                md:grid grid-rows-[1fr_1fr_1fr_2fr] grid-cols-2
+                lg:col-start-3">
+        <article class="bg-purple-100 grow md:col-span-2">Lorem.</article>
+        <article class="bg-sky-200 grow md:col-span-2">Eaque.</article>
+        <article class="bg-slate-300 grow md:col-span-2">Nulla!</article>
+        <article class="bg-orange-300 grow">Dignissimos!</article>
+        <article class="bg-indigo-300 grow">Sit!</article>
+    </main>
+
+    <aside class="hidden bg-red-500 text-white 
+                md:block row-start-1 row-span-4 [writing-mode:vertical-rl] text-center">Estudia FP</aside>
+    <aside class="hidden bg-red-500 text-white 
+                lg:block row-start-3 col-span-2">DAW es el mejor</aside>
+
+    <footer class="bg-black text-white
+                    lg: row-start-4 col-span-2">
+        <p>&copy; IES Ramón Arcas Meca</p>
+    </footer>
+</body>
+</html>
