@@ -12,7 +12,7 @@ content-type: application/json
 
 ### Lista de ligas
 GET http://localhost:7092/api/ligas
-Authorization: Bearer TOKEN
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InhhbmRlciIsImZpcnN0bmFtZSI6IkFsZXhhbmRlciIsImxhc3RuYW1lIjoiQXlhbGEiLCJpYXQiOjE3OTcyNTQxODksImV4cCI6MTc5NzI1NTk4OX0.r2s4axIsBcMYB+tx6ipzZf6k/qy0XabdUido42yCtjc
 
 # { "ok": true, "ligas": [ { "code": "NORTE", "name": "Liga del Norte" }, ... ] }
 

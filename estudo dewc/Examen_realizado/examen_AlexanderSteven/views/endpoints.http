@@ -1,0 +1,28 @@
+### Valida un usuario y contraseña
+POST http://192.168.2.169:3001/api/validate_user
+content-type: application/x-www-form-urlencoded
+
+username=alexander.ayala
+&password=aa
+
+### ---------------------------------------------
+
+### Recupera todos los partidos
+GET http://192.168.2.169:3002/api/partidos
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFsZXhhbmRlci5heWFsYSIsImZpcnN0bmFtZSI6IkFsZXhhbmRlciBTdGV2ZW4iLCJsYXN0bmFtZSI6IkF5YWxhIENow6F2ZXoiLCJkaXJlY3Rpb24iOiI6OmZmZmY6MTkyLjE2OC4yLjEyIiwiaWF0IjoxNzk2ODA0NTUzLCJleHAiOjE3OTY4MTg5NTN9.I6AkvVYspy2DDi1JiQrQ7xLRmLMWwV8GRWnIHySPn9c
+
+### Recupera un partido por su identificador
+GET http://192.168.2.169:3002/api/partido/6482d9c8
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFsZXhhbmRlci5heWFsYSIsImZpcnN0bmFtZSI6IkFsZXhhbmRlciBTdGV2ZW4iLCJsYXN0bmFtZSI6IkF5YWxhIENow6F2ZXoiLCJkaXJlY3Rpb24iOiI6OmZmZmY6MTkyLjE2OC4yLjEyIiwiaWF0IjoxNzk2ODA0NTUzLCJleHAiOjE3OTY4MTg5NTN9.I6AkvVYspy2DDi1JiQrQ7xLRmLMWwV8GRWnIHySPn9c
+
+### Recupera las circunscripciones en las que se presenta un partido
+GET http://192.168.2.169:3002/api/partido/b6c2cc2e/circunscripciones
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFsZXhhbmRlci5heWFsYSIsImZpcnN0bmFtZSI6IkFsZXhhbmRlciBTdGV2ZW4iLCJsYXN0bmFtZSI6IkF5YWxhIENow6F2ZXoiLCJkaXJlY3Rpb24iOiI6OmZmZmY6MTkyLjE2OC4yLjEyIiwiaWF0IjoxNzk2ODA0NTUzLCJleHAiOjE3OTY4MTg5NTN9.I6AkvVYspy2DDi1JiQrQ7xLRmLMWwV8GRWnIHySPn9c
+
+### Recupera una circunscripción por su identificador
+GET http://192.168.2.169:3002/api/circunscripcion/a1b2c3d4
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFsZXhhbmRlci5heWFsYSIsImZpcnN0bmFtZSI6IkFsZXhhbmRlciBTdGV2ZW4iLCJsYXN0bmFtZSI6IkF5YWxhIENow6F2ZXoiLCJkaXJlY3Rpb24iOiI6OmZmZmY6MTkyLjE2OC4yLjEyIiwiaWF0IjoxNzk2ODA0NTUzLCJleHAiOjE3OTY4MTg5NTN9.I6AkvVYspy2DDi1JiQrQ7xLRmLMWwV8GRWnIHySPn9c
+
+### Recupera los candidatos que se presentan por un partido en una circunscripción
+GET http://192.168.2.169:3002/api/partido/6482d9c8/circunscripcion/a1b2c3d4/candidatos
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImFsZXhhbmRlci5heWFsYSIsImZpcnN0bmFtZSI6IkFsZXhhbmRlciBTdGV2ZW4iLCJsYXN0bmFtZSI6IkF5YWxhIENow6F2ZXoiLCJkaXJlY3Rpb24iOiI6OmZmZmY6MTkyLjE2OC4yLjEyIiwiaWF0IjoxNzk2ODA0NTUzLCJleHAiOjE3OTY4MTg5NTN9.I6AkvVYspy2DDi1JiQrQ7xLRmLMWwV8GRWnIHySPn9c

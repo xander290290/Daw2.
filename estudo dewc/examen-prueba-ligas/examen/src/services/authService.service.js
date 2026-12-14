@@ -41,6 +41,6 @@ export class AuthService {
             throw new Error(`Cannot validate user: ${data.message}`);
         }
 
-        return data;
+        return data.accessToken;
     }
 }
