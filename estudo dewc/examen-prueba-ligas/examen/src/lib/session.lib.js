@@ -47,8 +47,7 @@ export function setupHeader(token) {
     document.querySelector('#tSpnUser').textContent = `${firstname} ${lastname}`;
 
     document.querySelector('#tButLogout').addEventListener('click', () => {
-        window.sessionStorage.removeItem(TOKEN_KEY);
-        window.location = './login.html';
+        goToLogin('Se ha cerrado la sesión');
     });
 }
 

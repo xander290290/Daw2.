@@ -7,7 +7,7 @@ window.sessionStorage.removeItem('token-ligas');
 
 const form = document.getElementById('tFrmLogin');
 
-form.addEventListener('click', async e => {
+form.addEventListener('submit', async e => {
     e.preventDefault();
 
     const usernameSinTrim = document.getElementById('tTxtUsername').value;
