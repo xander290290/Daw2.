@@ -1,0 +1,16 @@
+[submodule "DWES/REP DWES"]
+	path = DWES/REP DWES
+	url = https://github.com/JuanTamboleoMurciaeduca/DWES_26-27.git
+	branch = main
+[submodule "Despliegue Web Entorno Servidor/REP DWES"]
+	path = Despliegue Web Entorno Servidor/REP DWES
+	url = https://github.com/JuanTamboleoMurciaeduca/DWES_26-27.git
+	branch = main
+[submodule "Diseño Interfaces Web/REP DIW"]
+	path = Diseño Interfaces Web/REP DIW
+	url = https://github.com/adolfo-martin/DIW-26-27.git
+	branch = main
+[submodule "Desarrollo Web Entorno Cliente/REP DWEC"]
+	path = Desarrollo Web Entorno Cliente/REP DWEC
+	url = https://github.com/adolfo-martin/DWEC-26-27.git
+	branch = main
