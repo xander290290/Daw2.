@@ -58,8 +58,8 @@ function renderEquipos(equipos) {
     nSelect.innerHTML = '<option value="">-- Elija un equipo --</option>';
 
     // Ordenados alfabéticamente
-    equipos
-        .toSorted((a, b) => a.name.localeCompare(b.name))
+    [...equipos]
+        .sort((a, b) => a.name.localeCompare(b.name))
         .forEach(equipo => {
             equiposPorCodigo.set(equipo.code, equipo);
 

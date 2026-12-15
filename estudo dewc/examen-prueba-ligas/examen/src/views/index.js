@@ -32,7 +32,7 @@ async function setup() {
 
 function renderLigas(ligas){
     const SelectLigas = document.getElementById('tSelLigas');
-    SelectLigas.innerHTML = '<option select disable>--Seleccione una liga--</option>'
+    SelectLigas.innerHTML = '<option value="" disabled selected>--Seleccione una liga--</option>'
     ligas.forEach(liga => {
         const nOption = document.createElement('option');
         nOption.value = liga.code;
@@ -45,6 +45,13 @@ async function descripcion(e) {
     const padre = e.target;
     const DivDescripcion = document.getElementById('tDivResumen');
     const BotonEquipos = document.getElementById('tButEquipos')
+
+    if (!padre.value) {
+        DivDescripcion.textContent = 'Seleccione una liga para ver su resumen.';
+        BotonEquipos.textContent = 'Ver equipos';
+        BotonEquipos.disabled = true;
+        return;
+    }
 
     try {
         openSpinner();

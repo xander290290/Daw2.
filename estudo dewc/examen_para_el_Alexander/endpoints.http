@@ -1,0 +1,26 @@
+### Validates right username and password
+POST http://127.0.0.1:3001/api/authentication/validate_user
+content-type: application/x-www-form-urlencoded
+
+username=adolfo.martin
+&password=am
+
+### 
+
+GET http://127.0.0.1:3002/api/cruceros/puertos
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InNvbmlhLnNpbHZlcmFkbyIsImZpcnN0bmFtZSI6IlNvbmlhIiwibGFzdG5hbWUiOiJTaWx2ZXJhZG8iLCJkaXJlY3Rpb24iOiI6OmZmZmY6MTI3LjAuMC4xIiwiaWF0IjoxNzY0NjkwNDAzLCJleHAiOjE3NjQ3MDQ4MDN9.k7WIYWS9OoAy5zqNWp5lEweX4kd8QX24gQFHLFagiJg
+
+### 
+
+GET http://127.0.0.1:3002/api/cruceros/puerto/BAR-f47ac10b-58cc-4372-a567-0e02b2c3d481
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InNvbmlhLnNpbHZlcmFkbyIsImZpcnN0bmFtZSI6IlNvbmlhIiwibGFzdG5hbWUiOiJTaWx2ZXJhZG8iLCJkaXJlY3Rpb24iOiI6OmZmZmY6MTI3LjAuMC4xIiwiaWF0IjoxNzY0NjkwNDAzLCJleHAiOjE3NjQ3MDQ4MDN9.k7WIYWS9OoAy5zqNWp5lEweX4kd8QX24gQFHLFagiJg
+
+### 
+
+GET http://127.0.0.1:3002/api/cruceros/puerto-salida/BAR-f47ac10b-58cc-4372-a567-0e02b2c3d481/puertos-llegada
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InNvbmlhLnNpbHZlcmFkbyIsImZpcnN0bmFtZSI6IlNvbmlhIiwibGFzdG5hbWUiOiJTaWx2ZXJhZG8iLCJkaXJlY3Rpb24iOiI6OmZmZmY6MTI3LjAuMC4xIiwiaWF0IjoxNzY0NjkwNDAzLCJleHAiOjE3NjQ3MDQ4MDN9.k7WIYWS9OoAy5zqNWp5lEweX4kd8QX24gQFHLFagiJg
+
+### 
+
+GET http://127.0.0.1:3002/api/cruceros/escalas/puerto-salida/BAR-f47ac10b-58cc-4372-a567-0e02b2c3d481/puerto-llegada/BIL-f47ac10b-58cc-4372-a567-0e02b2c3d494
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InNvbmlhLnNpbHZlcmFkbyIsImZpcnN0bmFtZSI6IlNvbmlhIiwibGFzdG5hbWUiOiJTaWx2ZXJhZG8iLCJkaXJlY3Rpb24iOiI6OmZmZmY6MTI3LjAuMC4xIiwiaWF0IjoxNzY0NjkwNDAzLCJleHAiOjE3NjQ3MDQ4MDN9.k7WIYWS9OoAy5zqNWp5lEweX4kd8QX24gQFHLFagiJg

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cruceros Arcas 🛳️</title>
+    <script type="module" src="./elegir-puerto-llegada.js"></script>
+
+
+</head>
+
+<body>
+    <header>
+        <span id="tSpnUser"></span>
+
+        <h1>Cruceros Arcas 🛳️</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.htm">Inicio</a></li>
+            <li><a href="./elegir_puerto-salida.html">Puertos de salida</a></li>
+        </ul>
+    </nav>
+
+    <h2>Puertos de llegada con salida desde <span id="tSpnPuertoSalida"></span></h2>
+
+    <label>Seleccione el puerto de llegada del crucero:</label>
+    <br>
+
+    <div id="tDivPuetosLlegada" style="width: 40ch; border: solid; display: grid; grid-template-columns: auto auto; gap: 10px; padding: 10px">
+    </div>
+
+    <br><br>
+    <button disabled>Debe elegir el puerto de llegada</button>
+</body>
+
+</html>
